@@ -1,27 +1,46 @@
+# Face recognition attendance system
 
-# Face based attendance system using python and openCV
+A Python desktop application that enrols students, trains an OpenCV face recogniser and records attendance by subject in CSV files. The interface uses Tkinter. The project requires a local webcam and a graphical desktop.
 
-[![forthebadge made-with-python](http://ForTheBadge.com/images/badges/made-with-python.svg)](https://www.python.org/)                 
-[![Python 3.9](https://img.shields.io/badge/python-3.9-blue.svg)](https://www.python.org/downloads/release/python-390/) 
+## Run on Windows
 
-### What steps you have to follow??
-- Download or clone my Repository to your device
-- type `pip install -r requirements.txt` in command prompt(this will install required package for project)
-- Create a `TrainingImage` folder in a project folder.
-- open `attendance.py` and `automaticAttendance.py`, change all the path accoriding to your system
-- Run `attandance.py` file
+Use a local working copy with Python 3 and Tkinter installed. From the project root in PowerShell, run the following commands.
 
-### Project flow & explaination
-- After you run the project you have to register your face so that system can identify you, so click on register new student
-- After you click a small window will pop up in that you have to enter you ID and name and then click on `Take Image` button
-- After clicking `Take Image` button A camera window will pop up and it will detect your Face and take upto 50 Images(you can change the number of Image it can take) and stored in the folder named `TrainingImage`. more you give the image to system, the better it will perform while recognising the face.
-- Then you have to click on `Train Image` button, It will train the model and convert all the Image into numeric format so that computer can understand. we are training the image so that next time when we will show the same face to the computer it will easily identify the face.
-- It will take some time(depends on you system).
-- After training model click on `Automatic Attendance` ,you have to enter the subject name and then it can fill attendace by your face using our trained model.
-- it will create `.csv` file for every subject you enter and seperate every `.csv` file accoriding the subject
-- You can view the attendance after clicking `View Attendance` button. It will show record in tabular format.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install numpy opencv-contrib-python openpyxl pandas pillow pyttsx3
+New-Item -ItemType Directory -Force TrainingImage, TrainingImageLabel, StudentDetails, Attendance
+.\.venv\Scripts\python.exe -c "import cv2, tkinter; print(hasattr(cv2, 'face'))"
+```
 
-### Screenshots
+The last command should print **True**. The recogniser uses the contrib build of OpenCV. In [attendance.py](attendance.py), set the training folder to the project-relative path `TrainingImage` before running. The current leading slash points outside the project. Check the paths in [automaticAttedance.py](automaticAttedance.py) as well, especially when moving between operating systems.
+
+```powershell
+.\.venv\Scripts\python.exe attendance.py
+```
+
+## Walk through the application
+
+1. Register a test ID and name. Use **Take Image** with a consenting participant.
+2. Choose **Train Image** to create the local recogniser file in the training label directory.
+3. Select **Automatic Attendance** and enter a subject. Review recognised entries against the expected participants.
+4. Open **View Attendance** and check the subject CSV. Correct any mismatches manually.
+
+## Project map
+
+| Step | Implementation |
+| --- | --- |
+| Desktop controls | [attendance.py](attendance.py) |
+| Image collection | [takeImage.py](takeImage.py) |
+| LBPH recogniser training | [trainImage.py](trainImage.py) |
+| Recognition and export | [automaticAttedance.py](automaticAttedance.py) |
+| Review | [show_attendance.py](show_attendance.py) |
+
+Keep participant images, trained face data and attendance exports out of public commits. Use consented test data for demonstrations. Lighting, camera position and training images can affect recognition.
+
+## Existing interface screenshots
+
+The original README links to example screens from [Patelrahul4884’s attendance project](https://github.com/Patelrahul4884/Attendance-Management-system-using-face-recognition).
 
 ### Simple UI
 <img src='https://github.com/Patelrahul4884/Attendance-Management-system-using-face-recognition/blob/master/Project%20Snap/1.PNG'>
@@ -34,5 +53,3 @@
 
 ## Attendance in tabular format 
 <img src='https://github.com/Patelrahul4884/Attendance-Management-system-using-face-recognition/blob/master/Project%20Snap/7.PNG'>
-
-## Just follow me and Star⭐ my repository
